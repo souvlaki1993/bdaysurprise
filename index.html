@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#8b6ed8">
+<meta name="description" content="A playful birthday surprise for Bernadette.">
+<title>For Bernadette ✨</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lav:#a88eea; --lav2:#e9ddff; --purple:#6e57b9; --pink:#f7b7cd; --peach:#ffc7a2;
+  --cream:#fffaf1; --sky:#c9efff; --gold:#ffd76b; --ink:#3f345b; --muted:#756a86;
+  --white:#fff; --sea:#27b8c1; --sea2:#0b7b8d; --deep:#153f55;
+  --shadow:0 22px 60px rgba(76,57,125,.16); --ease:cubic-bezier(.2,.78,.2,1);
+  --safe-top:max(16px,env(safe-area-inset-top)); --safe-bottom:max(18px,env(safe-area-inset-bottom));
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--cream);color:var(--ink);font-family:"DM Sans",system-ui,sans-serif;overflow-x:hidden}
+body{overscroll-behavior-x:none}
+button{font:inherit}
+button:focus-visible{outline:3px solid rgba(255,215,107,.95);outline-offset:4px}
+[hidden]{display:none!important}
+#app{min-height:100svh;position:relative;overflow:hidden;background:linear-gradient(180deg,#9580de 0%,#c4b2f5 45%,#ffd9cb 100%)}
+.stage{min-height:100svh;position:relative;isolation:isolate;display:grid;place-items:center;padding:calc(92px + var(--safe-top)) 18px calc(76px + var(--safe-bottom));overflow:hidden}
+.stage .content{width:min(100%,1050px);margin:auto;text-align:center;position:relative;z-index:10}
+.topbar{position:fixed;top:var(--safe-top);left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;width:min(calc(100% - 22px),1280px);margin:auto;pointer-events:none}
+.logo{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#fff;background:rgba(78,59,142,.28);border:1px solid rgba(255,255,255,.32);backdrop-filter:blur(14px);font-family:"Playfair Display",serif;font-weight:800;box-shadow:0 8px 24px rgba(44,25,89,.12)}
+.logo span{color:var(--gold)}
+.toolbar{display:flex;gap:8px;pointer-events:auto}
+.icon-btn,.skip-btn{min-height:44px;border:1px solid rgba(255,255,255,.28);color:#fff;background:rgba(80,60,142,.26);backdrop-filter:blur(13px);cursor:pointer}
+.icon-btn{width:44px;border-radius:50%;font-size:1.1rem}.skip-btn{padding:0 15px;border-radius:999px;font-weight:700}
+.progress{position:fixed;z-index:90;top:calc(var(--safe-top) + 58px);left:50%;transform:translateX(-50%);display:flex;gap:6px;padding:7px 10px;border-radius:999px;border:1px solid rgba(255,255,255,.24);background:rgba(80,60,142,.18);backdrop-filter:blur(12px);opacity:.72}
+.progress i{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.48)}.progress i.on{width:17px;border-radius:99px;background:var(--gold);box-shadow:0 0 12px rgba(255,215,107,.7)}
+.eyebrow{margin:0 0 14px;font-size:clamp(.7rem,1.4vw,.92rem);font-weight:800;letter-spacing:.18em;text-transform:uppercase;opacity:.73}
+.hero{margin:0;font-family:"Playfair Display",Georgia,serif;font-size:clamp(3.1rem,11vw,8.4rem);line-height:.91;letter-spacing:-.05em;text-wrap:balance}
+.sub{max-width:760px;margin:21px auto 0;font-size:clamp(1rem,2.1vw,1.3rem);line-height:1.7;color:rgba(63,52,91,.77)}
+.light{color:#fff}.light .sub{color:rgba(255,255,255,.78)}
+.btn-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin-top:30px}
+.btn{min-height:52px;min-width:190px;padding:13px 20px;border:0;border-radius:999px;background:linear-gradient(135deg,#fff9e8,#ffd776);color:#4a3b60;font-weight:800;cursor:pointer;box-shadow:0 14px 34px rgba(70,43,111,.16);transition:transform .22s,box-shadow .22s,filter .22s}
+.btn:hover{transform:translateY(-3px) rotate(-.4deg);box-shadow:0 19px 40px rgba(70,43,111,.2);filter:saturate(1.04)}
+.btn.secondary{background:rgba(255,255,255,.28);color:#fff;border:1px solid rgba(255,255,255,.38);box-shadow:none}
+#soundBtn.active{background:rgba(255,255,255,.4)}
+/* celestial layers */
+.cloud{position:absolute;border-radius:999px;background:rgba(255,255,255,.45);filter:blur(1px);z-index:2}.cloud:before,.cloud:after{content:"";position:absolute;background:inherit;border-radius:50%}
+.cloud:before{width:42%;aspect-ratio:1;left:13%;bottom:18%}.cloud:after{width:54%;aspect-ratio:1;right:9%;bottom:13%}
+.cloud.a{width:34vw;max-width:420px;height:88px;left:-8%;top:18%;animation:drift 20s ease-in-out infinite}.cloud.b{width:30vw;max-width:370px;height:78px;right:-8%;top:36%;opacity:.34;animation:drift2 24s ease-in-out infinite}.cloud.c{width:26vw;max-width:310px;height:68px;left:31%;top:69%;opacity:.22;animation:drift 28s ease-in-out infinite}
+.moon{position:absolute;z-index:3;width:clamp(100px,15vw,210px);aspect-ratio:1;right:clamp(8%,16vw,20%);top:13%;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff9dc,#ffe7a8 48%,#f5c465 78%,#eab34d);box-shadow:0 0 46px rgba(255,228,151,.5)}
+.moon:after{content:"";position:absolute;inset:10%;border-radius:50%;background:radial-gradient(circle at 25% 60%,rgba(164,125,80,.14) 0 7%,transparent 7.5%),radial-gradient(circle at 63% 28%,rgba(164,125,80,.12) 0 6%,transparent 6.5%),radial-gradient(circle at 72% 68%,rgba(164,125,80,.12) 0 5%,transparent 5.5%)}
+.stars{position:absolute;inset:0;z-index:4;pointer-events:none}.star{position:absolute;width:4px;height:4px;border-radius:50%;background:#fff;box-shadow:0 0 10px rgba(255,255,255,.95);animation:twinkle 2.4s ease-in-out infinite}
+.floaties{position:absolute;inset:0;z-index:6;pointer-events:none}.float{position:absolute;filter:drop-shadow(0 8px 14px rgba(63,52,91,.1));animation:bob 4.6s ease-in-out infinite}.float.heart{font-size:clamp(2rem,5vw,3.5rem)}.float.balloon{font-size:clamp(2.2rem,6vw,4.2rem)}.float.gift{font-size:clamp(2rem,5vw,3.8rem)}.float.planet{font-size:clamp(1.8rem,4vw,3rem)}
+.hero-card{display:inline-block;max-width:920px;padding:clamp(22px,4vw,42px);border-radius:32px;background:rgba(255,255,255,.22);border:1px solid rgba(255,255,255,.42);backdrop-filter:blur(15px);box-shadow:0 22px 65px rgba(69,41,122,.13)}
+.delay-1{animation-delay:.15s}.delay-2{animation-delay:.45s}.delay-3{animation-delay:.8s}.delay-4{animation-delay:1.2s}
+.reveal-copy{opacity:0;transform:translateY(18px);animation:rise .9s var(--ease) forwards}
+.small-note{margin-top:18px;font-size:.84rem;color:rgba(255,255,255,.68)}
+/* Stage 2 */
+.date-title{font-family:"Playfair Display",Georgia,serif;font-size:clamp(3.2rem,9vw,7rem);line-height:.92;letter-spacing:-.045em;margin:0}.date-title .big{display:block;font-size:1.16em}.date-title .small{display:block;margin-top:9px;font-size:.36em;letter-spacing:.12em;text-transform:uppercase;color:#fff8d7}
+.constellation{width:min(88vw,700px);aspect-ratio:1;margin:20px auto 0;position:relative}.constellation svg{width:100%;height:100%;overflow:visible}.constellation circle{fill:#fff;filter:drop-shadow(0 0 6px rgba(255,255,255,.8))}.constellation .line{stroke:rgba(255,241,177,.72);stroke-width:1.4;stroke-dasharray:4 6}.libra-badge{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(82px,14vw,120px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:rgba(255,246,213,.16);border:1px solid rgba(255,237,181,.45);font-size:clamp(2rem,5vw,3.6rem);color:#fff8d7;box-shadow:0 0 32px rgba(255,225,149,.14)}
+.tap-note{margin-top:4px;color:rgba(255,255,255,.7);font-size:.78rem;letter-spacing:.08em}
+/* Stage 3 */
+.story{min-height:290px;display:grid;place-items:center}.story p{grid-area:1/1;margin:0;font-family:"Playfair Display",Georgia,serif;font-size:clamp(2.8rem,8vw,6.4rem);line-height:.9;letter-spacing:-.04em;opacity:0;transform:translateY(18px)}.story p.show{animation:rise 1s var(--ease) forwards}.story p strong{color:#fff8d7}
+/* Stage 4 clickable */
+.click-zone{position:relative;width:min(92vw,900px);height:min(62vh,560px);margin:10px auto 0;border-radius:34px;border:1px solid rgba(255,255,255,.27);background:rgba(255,255,255,.1);backdrop-filter:blur(11px);overflow:hidden}
+.click-zone .float{pointer-events:auto;cursor:pointer;user-select:none;touch-action:manipulation;transition:transform .2s}.click-zone .float:hover{transform:scale(1.15) rotate(4deg)}
+.reaction{min-height:54px;display:grid;place-items:center;margin:10px auto 0;font-size:clamp(1rem,2vw,1.25rem);font-weight:700;color:#fff8d7}.reaction span{animation:pop .45s var(--ease)}
+/* Stage 5 */
+.big-gift{width:min(60vw,340px);aspect-ratio:1;margin:20px auto 0;position:relative;display:grid;place-items:center;animation:giftwiggle 3.1s ease-in-out infinite}.gift-box{width:62%;height:48%;border-radius:16px;background:linear-gradient(145deg,#f7b7cd,#ffdbaf);box-shadow:0 28px 50px rgba(88,47,85,.16);position:relative}.gift-box:before{content:"";position:absolute;left:42%;top:0;width:18%;height:100%;background:#ffd468}.gift-lid{position:absolute;width:71%;height:18%;left:14.5%;top:16%;border-radius:12px;background:linear-gradient(145deg,#ff7fa8,#ffc58c);box-shadow:0 8px 0 rgba(194,92,130,.12)}.bow{position:absolute;top:5%;left:50%;transform:translateX(-50%);width:92px;height:62px}.bow:before,.bow:after{content:"";position:absolute;top:14px;width:52px;height:40px;border-radius:55% 45% 55% 45%;background:#ffd468}.bow:before{left:0;transform:rotate(-28deg)}.bow:after{right:0;transform:scaleX(-1) rotate(-28deg)}.struggle{position:absolute;bottom:2%;left:8%;font-size:clamp(1.6rem,4vw,2.3rem);animation:push 2.4s ease-in-out infinite}.laugh{position:absolute;right:6%;bottom:7%;font-size:clamp(1.4rem,3vw,2rem)}
+/* Stage 6 */
+.hints{width:min(100%,940px);display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px auto 0}.hint-card{min-height:260px;border-radius:26px;padding:24px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.28);box-shadow:0 15px 40px rgba(64,50,116,.09);overflow:hidden;position:relative}.hint-card .icon{font-size:clamp(2.8rem,7vw,4.2rem);align-self:flex-end}.hint-card h3{margin:0;font-family:"Playfair Display",serif;font-size:clamp(1.6rem,3.4vw,2.5rem);line-height:1}.hint-card p{margin:10px 0 0;color:rgba(63,52,91,.73);line-height:1.55}
+.palm-mini{position:absolute;right:-18px;bottom:-18px;font-size:clamp(4rem,10vw,8rem);transform:rotate(-14deg);opacity:.86}.hint-card.hideish .palm-mini{animation:pullAway 2s ease forwards}
+/* Stage 7 */
+.possibilities{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:min(100%,920px);margin:26px auto 0}.possible{min-height:170px;border-radius:24px;padding:22px;background:#fff;border:1px solid rgba(63,52,91,.09);box-shadow:var(--shadow);transition:transform .22s}.possible:hover{transform:translateY(-5px) rotate(-.6deg)}.possible .emoji{font-size:2.7rem}.possible h3{margin:12px 0 0;font-family:"Playfair Display",serif;font-size:1.8rem}.possible p{margin:5px 0 0;color:var(--muted)}
+/* Stage 8 */
+.big-date{font-family:"Playfair Display",serif;font-size:clamp(4rem,11vw,9rem);line-height:.82;letter-spacing:-.05em;color:#fff8dc}.big-date .to{display:block;font-size:.3em;letter-spacing:.18em;margin:18px 0;color:rgba(255,255,255,.74)}
+.question{margin:22px auto 0;font-size:clamp(1.1rem,2.2vw,1.4rem);color:rgba(255,255,255,.84)}
+/* Stage 9 */
+.hint-row{display:flex;justify-content:center;gap:clamp(10px,4vw,40px);flex-wrap:wrap;margin:28px auto}.hint-item{min-width:100px}.hint-item .emoji{font-size:clamp(3rem,9vw,5.5rem);display:block;animation:bob 3s ease-in-out infinite}.hint-item:nth-child(2) .emoji{animation-delay:.2s}.hint-item:nth-child(3) .emoji{animation-delay:.4s}.hint-item:nth-child(4) .emoji{animation-delay:.6s}.hint-item:nth-child(5) .emoji{animation-delay:.8s}.hint-item span:last-child{display:block;margin-top:8px;font-size:.82rem;font-weight:700;color:rgba(63,52,91,.67)}
+/* Stage 10 */
+.guesses{width:min(100%,980px);display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin:28px auto 0}.guess{min-height:140px;border-radius:22px;padding:17px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.24);color:var(--ink);cursor:pointer;font-weight:800;transition:transform .2s,background .2s,box-shadow .2s}.guess:hover{transform:translateY(-5px);background:rgba(255,255,255,.42);box-shadow:0 16px 34px rgba(64,50,116,.11)}.guess .emoji{display:block;font-size:2.35rem;margin-bottom:10px}.guess-response{min-height:56px;display:grid;place-items:center;margin-top:12px;color:#fff8d7;font-weight:700;font-size:clamp(1rem,2vw,1.25rem)}
+/* Stage 11/12 */
+.warm-scene{background:linear-gradient(180deg,#8c70db 0%,#ffb18d 48%,#6ad4cd 100%)}.tropical-peek{position:absolute;inset:0;pointer-events:none;z-index:5}.tropical-peek:before,.tropical-peek:after{content:"";position:absolute;font-size:clamp(6rem,17vw,13rem);opacity:.55}.tropical-peek:before{left:-25px;top:14%;content:"☀️";filter:drop-shadow(0 9px 18px rgba(81,56,121,.12))}.tropical-peek:after{right:-25px;bottom:12%;content:"🌴";transform:rotate(-9deg)}
+.final-prep{font-family:"Playfair Display",serif;font-size:clamp(3.4rem,10vw,8rem);line-height:.85;letter-spacing:-.05em;margin:0}.tiny-combo{margin:20px 0;font-size:clamp(2.3rem,7vw,4rem);letter-spacing:.15em}
+/* Reveal */
+#reveal{min-height:100svh;position:relative;display:grid;place-items:center;overflow:hidden;background:linear-gradient(180deg,#79dded 0%,#b9f0dd 38%,#40c5c8 57%,#0b7d8f 100%);color:#08384c}
+#reveal .sun{position:absolute;width:min(58vw,650px);aspect-ratio:1;border-radius:50%;top:9%;left:50%;transform:translateX(-50%);background:radial-gradient(circle,#fff2a1 0 18%,#ffd36f 36%,rgba(255,175,95,.45) 56%,transparent 71%);filter:blur(2px);opacity:0}
+#reveal.reveal-on .sun{animation:revealSun 3.6s ease .2s forwards}
+.ocean{position:absolute;left:-5%;right:-5%;bottom:-2%;height:46%;background:linear-gradient(180deg,#29c1c9,#0c8796);overflow:hidden}.ocean:before,.ocean:after{content:"";position:absolute;left:-8%;width:116%;height:110px;border-radius:50%;background:rgba(255,255,255,.22)}.ocean:before{top:-24px;animation:wave 6.5s ease-in-out infinite}.ocean:after{top:55px;opacity:.13;animation:wave 8.5s ease-in-out infinite reverse}
+.sandbar{position:absolute;left:-12%;right:-12%;bottom:-13%;height:30%;background:#f2d8a2;border-radius:50% 50% 0 0;transform:rotate(-2deg)}
+.reveal-palms{position:absolute;inset:0;pointer-events:none}.reveal-palms span{position:absolute;font-size:clamp(6rem,20vw,15rem);opacity:.52;filter:drop-shadow(0 12px 12px rgba(43,80,60,.1))}.reveal-palms .l{left:-58px;bottom:24%}.reveal-palms .r{right:-58px;bottom:19%;transform:scaleX(-1)}
+.confetti{position:absolute;inset:0;z-index:30;pointer-events:none}.piece{position:absolute;top:-30px;width:10px;height:18px;border-radius:3px;animation:fall var(--dur) linear forwards;opacity:.95}
+.reveal-content{position:relative;z-index:40;width:min(100%,1200px);padding:30px 18px;text-align:center}.reveal-line{opacity:0;transform:translateY(20px);font-family:"Playfair Display",serif;line-height:.88;letter-spacing:-.05em}.reveal-line.show{animation:rise 1s var(--ease) forwards}.reveal-top{font-size:clamp(2.4rem,7vw,5.6rem)}.reveal-mid{margin-top:10px;font-size:clamp(2.7rem,8vw,6rem)}.destination{margin:14px 0 0;font-family:"Playfair Display",serif;font-size:clamp(5.2rem,17vw,14rem);line-height:.73;letter-spacing:-.065em;opacity:0;transform:scale(.84)}.destination.show{animation:destinationPop 1.4s var(--ease) forwards}.surprise{margin-top:12px;font-size:clamp(2.2rem,6vw,5rem);font-weight:900;opacity:0;transform:translateY(18px)}.surprise.show{animation:rise .9s var(--ease) forwards}.reveal-btn{margin-top:24px;opacity:0}.reveal-btn.show{animation:rise .8s var(--ease) forwards}
+/* post reveal */
+#post,#details{background:linear-gradient(180deg,#fffaf1,#f8fdff 55%,#e9fbf3);color:var(--ink)}
+.post-wrap,.details-wrap{width:min(100%,1200px);margin:auto;padding:110px 18px 80px}.post-heading{display:flex;justify-content:space-between;gap:24px;align-items:end}.post-heading h2{margin:0;font-family:"Playfair Display",serif;font-size:clamp(3rem,7vw,6.2rem);line-height:.9;letter-spacing:-.05em}.post-heading p{max-width:560px;color:var(--muted);line-height:1.65;margin:10px 0 0}.dashboard-actions{display:flex;gap:10px;flex-wrap:wrap}.post-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:24px}.post-card{padding:24px;border-radius:26px;background:#fff;border:1px solid rgba(63,52,91,.08);box-shadow:var(--shadow);min-height:210px;transition:transform .22s}.post-card:hover{transform:translateY(-4px)}.post-card .emoji{font-size:2.6rem}.post-card h3{margin:18px 0 0;font-family:"Playfair Display",serif;font-size:1.7rem}.post-card p{color:var(--muted);line-height:1.55;margin:8px 0 0}
+.trip-summary{margin-top:18px;display:grid;grid-template-columns:1.2fr 1fr;gap:16px}.trip-banner,.trip-card{background:#fff;border-radius:28px;border:1px solid rgba(63,52,91,.08);box-shadow:var(--shadow)}.trip-banner{padding:30px;min-height:310px;background:linear-gradient(145deg,#39c9d0,#2aa9ba 56%,#1d738b);color:#fff;position:relative;overflow:hidden}.trip-banner h3{margin:0;font-family:"Playfair Display",serif;font-size:clamp(3rem,7vw,6.2rem);line-height:.85}.trip-banner p{max-width:600px;line-height:1.6;color:rgba(255,255,255,.82)}.trip-banner:after{content:"🌴";position:absolute;right:12px;bottom:-12px;font-size:clamp(8rem,18vw,14rem);opacity:.18}.trip-card{padding:26px}.trip-card h3{margin:0;font-family:"Playfair Display",serif;font-size:2rem}.route{margin-top:20px;padding-top:18px;border-top:1px dashed rgba(63,52,91,.15)}.route:first-of-type{padding-top:0;border-top:0}.route h4{margin:0;font-size:.74rem;letter-spacing:.13em;text-transform:uppercase;color:#6d7782}.route strong{display:block;margin-top:8px;font-size:clamp(1.15rem,2vw,1.55rem)}.route p{margin:7px 0 0;color:var(--muted);line-height:1.52}.member-badge{display:inline-flex;margin-top:14px;padding:8px 12px;border-radius:999px;background:#fff2d5;color:#71531f;font-size:.75rem;font-weight:800;letter-spacing:.1em}
+.countdown-box{margin-top:16px;padding:28px;border-radius:28px;background:linear-gradient(135deg,#fff2d5,#fefcff);border:1px solid rgba(63,52,91,.07);box-shadow:var(--shadow)}.countdown-box h3{margin:0;font-family:"Playfair Display",serif;font-size:clamp(2.1rem,5vw,4.1rem);line-height:.95}.countdown{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:20px}.unit{padding:15px 10px;background:#fff;border-radius:18px;text-align:center;border:1px solid rgba(63,52,91,.08)}.unit strong{display:block;font-family:"Playfair Display",serif;font-size:clamp(2rem,5vw,3.7rem);line-height:.9}.unit span{display:block;margin-top:7px;color:#7c8091;font-size:.64rem;font-weight:800;letter-spacing:.12em}
+.expectations{margin-top:16px}.expect-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}.expect{min-height:155px;padding:20px;border-radius:22px;background:#fff;border:1px solid rgba(63,52,91,.08);box-shadow:0 12px 28px rgba(76,57,125,.07);cursor:pointer;transition:transform .24s,box-shadow .24s}.expect:hover,.expect.tap{transform:translateY(-4px) rotate(-.6deg);box-shadow:0 17px 34px rgba(76,57,125,.11)}.expect .e{font-size:2.2rem}.expect h4{margin:14px 0 0;font-family:"Playfair Display",serif;font-size:1.45rem}.expect p{margin:5px 0 0;color:var(--muted);font-size:.87rem;line-height:1.45}
+.final-note{margin-top:34px;padding:44px 26px;border-radius:30px;text-align:center;background:linear-gradient(145deg,#7b64c8,#b697eb);color:#fff;position:relative;overflow:hidden}.final-note h3{margin:0;font-family:"Playfair Display",serif;font-size:clamp(3.2rem,8vw,7rem);line-height:.88;letter-spacing:-.05em}.final-note p{margin:14px auto 0;max-width:680px;line-height:1.65;color:rgba(255,255,255,.82)}.final-note .bigline{margin-top:18px;font-family:"Playfair Display",serif;font-size:clamp(2.2rem,5.5vw,4.8rem)}
+/* decorative sparkles */
+.sparkle{position:absolute;font-size:1.1rem;color:#fff6c6;animation:twinkle 2.3s ease-in-out infinite;pointer-events:none}.s1{left:10%;top:25%}.s2{right:12%;top:16%;animation-delay:.5s}.s3{left:17%;bottom:18%;animation-delay:1s}.s4{right:20%;bottom:25%;animation-delay:1.4s}
+@keyframes twinkle{0%,100%{opacity:.25;transform:scale(.7)}50%{opacity:1;transform:scale(1.25)}}
+@keyframes rise{to{opacity:1;transform:translateY(0)}}
+@keyframes drift{0%,100%{translate:-1vw 0}50%{translate:9vw 2vh}}@keyframes drift2{0%,100%{translate:2vw 0}50%{translate:-9vw -1vh}}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+@keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+@keyframes giftwiggle{0%,100%{transform:rotate(-1deg) translateY(0)}50%{transform:rotate(1.6deg) translateY(-7px)}}
+@keyframes push{0%,100%{transform:translateX(0)}50%{transform:translateX(12px)}}
+@keyframes pullAway{to{transform:translateX(160px) rotate(14deg);opacity:0}}
+@keyframes wave{0%,100%{transform:translateX(-2%) rotate(-1deg)}50%{transform:translateX(2%) rotate(1deg)}}
+@keyframes revealSun{from{opacity:0;transform:translateX(-50%) translateY(24px) scale(.75)}to{opacity:1;transform:translateX(-50%) translateY(0) scale(1)}}
+@keyframes destinationPop{0%{opacity:0;transform:scale(.72) translateY(25px);filter:blur(6px)}55%{opacity:1;transform:scale(1.07);filter:blur(0)}100%{opacity:1;transform:scale(1)}}
+@keyframes fall{to{transform:translate(var(--x),108vh) rotate(var(--r));opacity:.9}}
+@media (max-width:1024px){.progress{top:calc(var(--safe-top) + 54px)}.post-cards{grid-template-columns:repeat(2,1fr)}.trip-summary{grid-template-columns:1fr}.expect-grid{grid-template-columns:repeat(2,1fr)}.guesses{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:720px){.stage{padding-inline:14px}.stage .content{width:min(100%,660px)}.progress{gap:5px}.progress i{width:4px;height:4px}.progress i.on{width:14px}.cloud.a{width:54vw}.cloud.b{width:48vw}.cloud.c{width:40vw}.moon{right:8%;top:12%;width:120px}.hero{font-size:clamp(3.1rem,16vw,6rem)}.hero-card{border-radius:26px}.sub{line-height:1.6}.click-zone{height:min(56vh,520px);border-radius:27px}.hints{grid-template-columns:1fr}.hint-card{min-height:190px}.possibilities{grid-template-columns:1fr}.possible{min-height:145px}.guesses{grid-template-columns:repeat(2,1fr)}.guess{min-height:126px}.post-wrap,.details-wrap{padding-inline:14px}.post-heading{flex-direction:column;align-items:flex-start}.post-cards{grid-template-columns:1fr}.trip-banner{min-height:250px}.countdown{grid-template-columns:repeat(2,minmax(0,1fr))}.expect-grid{grid-template-columns:1fr}.final-note{padding:34px 18px}.reveal-content{padding-inline:12px}.reveal-palms span{font-size:6.5rem}.reveal-palms .l{left:-60px}.reveal-palms .r{right:-60px}}
+@media (max-width:420px){.topbar{width:calc(100% - 14px)}.logo{width:42px;height:42px}.skip-btn{padding:0 12px}.stage{padding-top:calc(92px + var(--safe-top))}.hero{font-size:clamp(2.85rem,15.7vw,5rem)}.btn{width:min(100%,320px)}.click-zone{height:50vh}.hints{gap:10px}.hint-card{padding:20px}.guesses{gap:9px}.guess{padding:14px}.trip-banner,.trip-card,.countdown-box{padding:21px}.route strong{font-size:1.08rem}.unit{padding:13px 7px}}
+@media (orientation:landscape) and (max-height:560px){.stage{padding-top:calc(76px + var(--safe-top));padding-bottom:calc(58px + var(--safe-bottom))}.topbar{top:calc(8px + var(--safe-top))}.progress{display:none}.hero{font-size:clamp(2.6rem,9vw,5.3rem)}.sub{margin-top:12px}.btn-row{margin-top:18px}.click-zone{height:52vh}.big-gift{width:min(30vw,240px);margin:6px auto 0}.hints{grid-template-columns:repeat(3,1fr)}.hint-card{min-height:160px}.post-wrap,.details-wrap{padding-top:86px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}.click-zone .float:hover{transform:none}}
+@media (pointer:coarse){.click-zone .float:hover,.possible:hover,.post-card:hover,.expect:hover{transform:none}.btn:hover{transform:none}}
+</style>
+</head>
+<body>
+<div id="app">
+<header class="topbar" aria-label="Site controls">
+  <div class="logo" aria-hidden="true">B<span>♥</span></div>
+  <div class="toolbar">
+    <button id="soundBtn" class="icon-btn" type="button" aria-label="Turn sound on" aria-pressed="false">♪</button>
+    <button id="skipBtn" class="skip-btn" type="button">Skip ahead</button>
+  </div>
+</header>
+<div id="progress" class="progress" aria-label="Birthday surprise progress"></div>
+
+<main id="experience">
+  <!-- 1 -->
+  <section class="stage light" data-stage="0" aria-labelledby="s1-title">
+    <div class="stars" data-stars="70"></div><div class="cloud a"></div><div class="cloud b"></div><div class="cloud c"></div><div class="moon"></div>
+    <div class="floaties"><span class="float heart" style="left:8%;top:32%">💗</span><span class="float sparkle" style="right:20%;top:55%">✦</span><span class="float planet" style="left:16%;bottom:15%">🪐</span></div>
+    <div class="content">
+      <div class="hero-card">
+        <p class="eyebrow reveal-copy delay-1">A little celestial hello</p>
+        <h1 id="s1-title" class="hero reveal-copy delay-2">HEY BERNADETTE! 👀</h1>
+        <p class="sub reveal-copy delay-3" style="color:rgba(255,255,255,.82)">WE MADE SOMETHING FOR YOU.</p>
+        <div id="s1copy" class="reveal-copy delay-4" style="color:rgba(255,255,255,.82);line-height:1.8;margin-top:20px">
+          <span>It’s your birthday…</span><br><span>so obviously we couldn't just say…</span>
+          <div style="font-family:'Playfair Display',serif;font-size:clamp(2.4rem,6vw,4.8rem);margin-top:10px;color:#fff8db">HAPPY BIRTHDAY.</div>
+          <p style="margin:11px 0 0">That would be WAY too normal.</p>
+          <p style="margin:8px 0 0;font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.8rem);color:#fff8db">So… we may have overdone it.</p>
+        </div>
+        <div class="btn-row"><button class="btn" data-next type="button">OKAY… SHOW ME 👀</button></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2 -->
+  <section class="stage light" data-stage="1" aria-labelledby="s2-title" hidden>
+    <div class="stars" data-stars="100"></div><div class="cloud a" style="top:23%"></div><div class="cloud b" style="top:65%"></div>
+    <div class="content">
+      <p class="eyebrow">The stars remember</p>
+      <h2 id="s2-title" class="date-title"><span class="big">SEPTEMBER 26, 1981</span><span class="small">THE DAY BERNADETTE ENTERED THE WORLD.</span></h2>
+      <div class="constellation" aria-label="A constellation inspired by Bernadette's birthday">
+        <svg viewBox="0 0 500 500" role="img" aria-hidden="true"><g class="line" fill="none"><path d="M95 320 L152 240 L208 280 L258 174 L331 210 L381 145 L416 264 L342 318 L258 334 L208 280 M152 240 L105 188 L208 280 M381 145 L334 82"/></g>
+          <circle cx="95" cy="320" r="6"/><circle cx="152" cy="240" r="7"/><circle cx="208" cy="280" r="5"/><circle cx="258" cy="174" r="8"/><circle cx="331" cy="210" r="5"/><circle cx="381" cy="145" r="7"/><circle cx="416" cy="264" r="5"/><circle cx="342" cy="318" r="6"/><circle cx="258" cy="334" r="5"/><circle cx="105" cy="188" r="4"/><circle cx="334" cy="82" r="4"/>
+        </svg>
+        <div class="libra-badge">♎</div>
+      </div>
+      <p class="tap-note">45 years later…</p>
+      <div class="btn-row"><button class="btn" data-next type="button">CONTINUE ✨</button></div>
+    </div>
+  </section>
+
+  <!-- 3 -->
+  <section class="stage light" data-stage="2" aria-labelledby="s3-title" hidden>
+    <div class="stars" data-stars="90"></div><div class="cloud a"></div><div class="cloud c"></div>
+    <div class="content"><p class="eyebrow">45 YEARS</p><h2 id="s3-title" class="hero">STILL ICONIC. ✨</h2><div class="story" id="story3">
+      <p>45 years of <strong>stories.</strong></p><p>45 years of <strong>laughter.</strong></p><p>45 years of <strong>memories.</strong></p><p>And now…</p><p><strong>normal presents weren't enough.</strong></p>
+    </div><div class="btn-row"><button class="btn" data-next type="button">CONTINUE ✨</button></div></div>
+  </section>
+
+  <!-- 4 -->
+  <section class="stage light" data-stage="3" aria-labelledby="s4-title" hidden>
+    <div class="stars" data-stars="75"></div><div class="cloud b" style="top:20%"></div><div class="cloud c"></div>
+    <div class="content"><p class="eyebrow">Very important investigations 👀</p><h2 id="s4-title" class="hero" style="font-size:clamp(2.8rem,8vw,6.6rem)">Something is definitely going on.</h2><p class="sub" style="color:rgba(255,255,255,.78)">The universe has placed a few things around here. Feel free to poke at them.</p>
+      <div class="click-zone" id="clickZone">
+        <button class="float heart" style="left:9%;top:15%;background:none;border:0" aria-label="Heart">💗</button><button class="float gift" style="left:40%;top:12%;background:none;border:0" aria-label="Gift">🎁</button><button class="float planet" style="right:13%;top:22%;background:none;border:0" aria-label="Planet">🪐</button><button class="float balloon" style="left:20%;bottom:14%;background:none;border:0" aria-label="Balloon">🎈</button><button class="float sparkle" style="right:36%;bottom:20%;background:none;border:0;font-size:3rem" aria-label="Sparkle">✨</button><button class="float heart" style="right:8%;bottom:13%;background:none;border:0" aria-label="Heart">💖</button>
+      </div><div class="reaction" id="reaction" aria-live="polite">Try one. Or several. 😂</div><div class="btn-row"><button class="btn" data-next type="button">OKAY, MOVING ON</button></div>
+    </div>
+  </section>
+
+  <!-- 5 -->
+  <section class="stage" data-stage="4" aria-labelledby="s5-title" hidden style="background:linear-gradient(180deg,#f6d3ff,#ffd8c2 68%,#fff7e9)">
+    <div class="floaties"><span class="float balloon" style="left:8%;top:18%">🎈</span><span class="float heart" style="right:9%;top:25%">💜</span></div>
+    <div class="content"><p class="eyebrow">Okay, let's address the obvious</p><h2 id="s5-title" class="hero" style="color:#4c3a68">WE GOT YOU SOMETHING.</h2><p class="sub">It's… <strong>kind of big.</strong><br>Actually… <strong>pretty big.</strong></p>
+      <div class="big-gift"><div class="gift-box"><div class="gift-lid"></div><div class="bow"></div></div><div class="struggle">🧍‍♂️💦</div><div class="laugh">😂</div></div>
+      <p style="margin:0;font-family:'Playfair Display',serif;font-size:clamp(1.6rem,4vw,2.7rem)">Yeah. This isn't fitting under the Christmas tree.</p>
+      <div class="btn-row"><button class="btn" data-next type="button">WAIT, WHAT?</button></div>
+    </div>
+  </section>
+
+  <!-- 6 -->
+  <section class="stage" data-stage="5" aria-labelledby="s6-title" hidden style="background:linear-gradient(180deg,#fff2ce,#e8e0ff 60%,#d0f5ff)">
+    <div class="stars" data-stars="60" style="opacity:.8"></div><div class="content"><p class="eyebrow">Okay… tiny hints only.</p><h2 id="s6-title" class="hero" style="font-size:clamp(2.8rem,8vw,6.5rem)">You can start guessing.</h2>
+      <div class="hints">
+        <article class="hint-card"><div class="icon">☀️</div><div><h3>More sunshine.</h3><p>It might involve a little more of this.</p></div></article>
+        <article class="hint-card"><div class="icon">🌊</div><div><h3>Possibly some water.</h3><p>Just… a little bit of splashy context.</p></div></article>
+        <article class="hint-card hideish" id="palmHint"><div class="icon">🌴</div><div><h3>Okay, that might be too much.</h3><p>Someone please remove the evidence.</p></div><div class="palm-mini">🌴</div></article>
+      </div>
+      <div class="btn-row"><button class="btn" data-next type="button">I HAVE QUESTIONS 👀</button></div>
+    </div>
+  </section>
+
+  <!-- 7 -->
+  <section class="stage" data-stage="6" aria-labelledby="s7-title" hidden style="background:linear-gradient(180deg,#fffaf1,#f7e9ff)">
+    <div class="content"><p class="eyebrow">Perhaps it is one of these.</p><h2 id="s7-title" class="hero" style="color:#4e3e69">Maybe it's…</h2><div class="possibilities">
+      <article class="possible"><div class="emoji">🎁</div><h3>A giant present?</h3><p>No.</p></article>
+      <article class="possible"><div class="emoji">🎂</div><h3>A ridiculous cake?</h3><p>Also no.</p></article>
+      <article class="possible"><div class="emoji">✨</div><h3>Something sparkly?</h3><p>Maybe.</p></article>
+    </div><p style="margin:25px 0 0;font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.5rem)">Maybe… <span style="font-size:1.4em">🌴</span></p><p style="margin:4px 0 0;color:var(--muted)">…something else.</p><div class="btn-row"><button class="btn" data-next type="button">HMM…</button></div></div>
+  </section>
+
+  <!-- 8 -->
+  <section class="stage light" data-stage="7" aria-labelledby="s8-title" hidden style="background:linear-gradient(180deg,#8168ce,#af92e8 55%,#ffb0a7)">
+    <div class="stars" data-stars="95"></div><div class="content"><p class="eyebrow">One more thing.</p><h2 id="s8-title" class="hero">KEEP THIS DATE IN MIND.</h2><div class="big-date"><span class="to">remember this</span>JANUARY 28<br>– FEBRUARY 1</div><p class="question">Why?</p><p class="question" style="font-family:'Playfair Display',serif;font-size:clamp(2rem,5vw,3.6rem);color:#fff8dc">Good question. 😌</p><p class="sub" style="color:rgba(255,255,255,.78)">You'll find out.</p><div class="btn-row"><button class="btn" data-next type="button">I'M NOT OVERTHINKING THIS</button></div></div>
+  </section>
+
+  <!-- 9 -->
+  <section class="stage" data-stage="8" aria-labelledby="s9-title" hidden style="background:linear-gradient(180deg,#fff8ef,#d3f5ff 56%,#c6f3e7)">
+    <div class="content"><p class="eyebrow">More information has accidentally escaped.</p><h2 id="s9-title" class="hero" style="color:#4d416b">You may want…</h2><div class="hint-row">
+      <div class="hint-item"><span class="emoji">☀️</span><span>sun protection</span></div><div class="hint-item"><span class="emoji">🩴</span><span>comfortable clothes</span></div><div class="hint-item"><span class="emoji">🕶️</span><span>sunglasses</span></div><div class="hint-item"><span class="emoji">📸</span><span>your camera</span></div><div class="hint-item"><span class="emoji">🌴</span><span>hmm.</span></div>
+    </div><p style="font-family:'Playfair Display',serif;font-size:clamp(1.8rem,4vw,3rem);margin:6px 0 0">Actually… <strong>definitely your camera.</strong></p><p style="color:var(--muted);margin-top:7px">At this point, even the stars are bad at keeping secrets.</p><div class="btn-row"><button class="btn" data-next type="button">OKAY, I HAVE A THEORY 👀</button></div></div>
+  </section>
+
+  <!-- 10 -->
+  <section class="stage light" data-stage="9" aria-labelledby="s10-title" hidden style="background:linear-gradient(180deg,#8a71d2,#d8adf0 56%,#ffd2b3)">
+    <div class="stars" data-stars="70"></div><div class="content"><p class="eyebrow">We are curious now.</p><h2 id="s10-title" class="hero" style="font-size:clamp(2.7rem,8vw,6.4rem)">What do YOU think this is?</h2>
+      <div class="guesses" id="guesses">
+        <button class="guess" data-guess="party"><span class="emoji">🎉</span>A BIG PARTY</button><button class="guess" data-guess="ridiculous"><span class="emoji">😂</span>SOMETHING RIDICULOUS</button><button class="guess" data-guess="present"><span class="emoji">🎁</span>A VERY NICE PRESENT</button><button class="guess" data-guess="sun"><span class="emoji">☀️</span>SOMETHING INVOLVING SUNSHINE</button><button class="guess" data-guess="idea"><span class="emoji">👀</span>I HAVE AN IDEA…</button>
+      </div><div id="guessResponse" class="guess-response" aria-live="polite">Choose whichever feels suspicious.</div><div class="btn-row"><button id="guessNext" class="btn" data-next type="button" disabled>KEEP GOING</button></div>
+    </div>
+  </section>
+
+  <!-- 11 -->
+  <section class="stage warm-scene" data-stage="10" aria-labelledby="s11-title" hidden>
+    <div class="tropical-peek" aria-hidden="true"></div><div class="stars" data-stars="45" style="opacity:.28"></div><div class="content light"><p class="eyebrow">Okay… okay.</p><h2 id="s11-title" class="hero">We may have given you enough hints.</h2><p class="sub" style="color:rgba(255,255,255,.84)">Maybe.</p><div style="font-size:clamp(2.5rem,8vw,5.5rem);margin:20px 0">☀️ + 🌊 + 🌴</div><p style="font-family:'Playfair Display',serif;font-size:clamp(2.3rem,6vw,4.9rem);margin:0;color:#fff8dc">Bring your sunglasses.</p><p class="sub" style="color:rgba(255,255,255,.83)">And prepare for… something <strong>VERY fun.</strong></p><div class="btn-row"><button class="btn" data-next type="button">ONE FINAL HINT</button></div></div>
+  </section>
+
+  <!-- 12 -->
+  <section class="stage light" data-stage="11" aria-labelledby="s12-title" hidden style="background:linear-gradient(180deg,#866ed2,#b796e9 42%,#4bc4cb 100%)">
+    <div class="stars" data-stars="130"></div><div class="cloud a"></div><div class="cloud b"></div><div class="tropical-peek"></div>
+    <div class="content"><div class="final-prep" id="s12-title">WAIT…</div><div class="final-prep" style="margin-top:18px">YOU KNOW WHAT?</div><p class="sub" style="color:rgba(255,255,255,.83);margin-top:24px">We should probably just tell you.</p><p style="font-family:'Playfair Display',serif;font-size:clamp(2.4rem,6vw,4.6rem);margin:12px 0 0;color:#fff8dc">Actually…</p><p style="font-family:'Playfair Display',serif;font-size:clamp(2.6rem,7vw,5.2rem);margin:3px 0 0;color:#fff">No. 😂</p><p class="sub" style="color:#fff8dc">YOU HAVE TO SEE IT.</p><div class="btn-row"><button id="finalRevealBtn" class="btn" type="button">SHOW ME!!!</button></div></div>
+  </section>
+
+  <!-- 13 reveal -->
+  <section id="reveal" data-stage="12" hidden aria-labelledby="destination"><div class="sun"></div><div class="ocean"><div class="sandbar"></div></div><div class="reveal-palms"><span class="l">🌴</span><span class="r">🌴</span></div><div id="revealConfetti" class="confetti"></div><span class="sparkle s1">✦</span><span class="sparkle s2">✦</span><span class="sparkle s3">✧</span><span class="sparkle s4">✧</span>
+    <div class="reveal-content"><div id="revealTop" class="reveal-line reveal-top">BECAUSE…</div><div id="revealMid" class="reveal-line reveal-mid">WE'RE TAKING YOU…</div><div id="revealTo" class="reveal-line reveal-mid">TO…</div><div id="destination" class="destination" aria-live="assertive">BORACAY!!! 🌴☀️🌊</div><div id="surprise" class="surprise">SURPRISE!!! 🎉🎉🎉</div><button id="celebrateBtn" class="btn reveal-btn" type="button">KEEP THE CELEBRATION GOING ✨</button></div>
+  </section>
+
+  <!-- POST REVEAL -->
+  <section id="post" data-stage="13" hidden><div class="post-wrap"><div class="post-heading"><div><p class="eyebrow" style="color:#1f8991">THE SECRET IS OUT</p><h2>BERNADETTE,<br>PACK YOUR BAGS.</h2><p>Okay, now we can finally stop pretending this was just a very elaborate birthday webpage.</p></div><div class="dashboard-actions"><button id="detailsBtn" class="btn" type="button">SHOW MY DETAILS</button><button id="replayBtn" class="btn secondary" type="button" style="color:#4d3d67;border-color:rgba(63,52,91,.18);background:#fff">REPLAY THE SURPRISE</button></div></div>
+    <div class="post-cards"><article class="post-card"><div class="emoji">🌊</div><h3>Blue water</h3><p>Slow mornings, blue horizons, and plenty of time to breathe.</p></article><article class="post-card"><div class="emoji">🌅</div><h3>Beautiful sunsets</h3><p>Golden skies and the kind of moments you want to keep.</p></article><article class="post-card"><div class="emoji">🏝️</div><h3>Island adventures</h3><p>Four-ish days made for discovering little things together.</p></article><article class="post-card"><div class="emoji">📸</div><h3>Family memories</h3><p>Seven people. One shared story. Lots of photos.</p></article><article class="post-card"><div class="emoji">😂</div><h3>Family chaos</h3><p>Because every good celebration needs at least a little of this.</p></article><article class="post-card"><div class="emoji">❤️</div><h3>Time together</h3><p>The real gift is having everyone in the same moment.</p></article></div>
+  </div></section>
+
+  <!-- DETAILS -->
+  <section id="details" data-stage="14" hidden><div class="details-wrap"><p class="eyebrow" style="color:#1f8991">YOUR BIRTHDAY SURPRISE</p><h2 class="hero" style="color:#4d3d67">JANUARY 28 – FEBRUARY 1, 2027</h2><div class="trip-summary"><div class="trip-banner"><p class="eyebrow" style="color:rgba(255,255,255,.72)">YOU'RE GOING TO</p><h3>BORACAY.</h3><p>Now you may freely know the whole thing. Sunshine, water, family, photos, and a very deserved birthday escape.</p><span class="member-badge">7 FAMILY MEMBERS</span></div><div class="trip-card"><h3>Travel details</h3><div class="route"><h4>OUTBOUND · MANILA → CATICLAN</h4><strong>Thursday, January 28, 2027 · 13:50 → 14:55</strong><p>Philippines AirAsia · Non-stop · 1h 5m<br>Ninoy Aquino International Airport · Terminal 2 → Caticlan Airport</p></div><div class="route"><h4>RETURN · CATICLAN → MANILA</h4><strong>Monday, February 1, 2027 · 10:35 → 11:40</strong><p>Philippines AirAsia · Non-stop · 1h 5m<br>Caticlan Airport → Ninoy Aquino International Airport · Terminal 2</p></div></div></div>
+      <div class="countdown-box"><p class="eyebrow" style="color:#8b6c2b">COUNTDOWN TO BORACAY 🌴</p><h3>January 28, 2027 · 13:50 PHT</h3><div id="countdown" class="countdown" aria-live="polite"><div class="unit"><strong id="days">00</strong><span>DAYS</span></div><div class="unit"><strong id="hours">00</strong><span>HOURS</span></div><div class="unit"><strong id="minutes">00</strong><span>MINUTES</span></div><div class="unit"><strong id="seconds">00</strong><span>SECONDS</span></div></div></div>
+      <div class="expectations"><p class="eyebrow" style="color:#1f8991">WHAT BERNADETTE SHOULD EXPECT</p><div class="expect-grid"><article class="expect"><div class="e">🌊</div><h4>Blue water</h4><p>Enough blue to make your camera jealous.</p></article><article class="expect"><div class="e">☀️</div><h4>Lots of sunshine</h4><p>Please accept this as permission to wear sunglasses indoors.</p></article><article class="expect"><div class="e">🌴</div><h4>Tropical vibes</h4><p>Palms, warm air, and zero office energy.</p></article><article class="expect"><div class="e">🌅</div><h4>Beautiful sunsets</h4><p>Bring someone who appreciates dramatic skies.</p></article><article class="expect"><div class="e">📸</div><h4>Lots of pictures</h4><p>Storage space is now a personality trait.</p></article><article class="expect"><div class="e">😂</div><h4>Family chaos</h4><p>Guaranteed, lovingly supplied by seven family members.</p></article><article class="expect"><div class="e">❤️</div><h4>Great memories</h4><p>The part you keep long after the countdown ends.</p></article></div></div>
+      <div class="final-note"><h3>BERNADETTE ❤️</h3><p>45 looks good on you.<br>So we decided to make 45 even better.</p><div class="bigline">SEE YOU IN BORACAY! 🌴</div><div class="bigline" style="font-size:clamp(1.9rem,4.8vw,4rem)">HAPPY 45TH BIRTHDAY! 🎂🎉</div></div>
+    </div></section>
+</main>
+</div>
+<script>
+(()=>{
+'use strict';
+const app=document.getElementById('app');
+const stages=[...document.querySelectorAll('.stage'),document.getElementById('reveal')];
+const post=document.getElementById('post'), details=document.getElementById('details');
+const progress=document.getElementById('progress'), soundBtn=document.getElementById('soundBtn'), skipBtn=document.getElementById('skipBtn');
+let idx=0,audioOn=false,audioCtx=null,stageTimer=null,revealStarted=false;
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+function activeStage(){ return stages[idx]; }
+function renderProgress(){progress.innerHTML='';stages.slice(0,12).forEach((_,i)=>{const d=document.createElement('i');d.className=i===Math.min(idx,11)?'on':'';progress.appendChild(d)});progress.hidden=idx>=12;}
+function showStage(n){if(n<0||n>=stages.length)return;clearTimeout(stageTimer);stages.forEach((s,i)=>{const on=i===n;s.hidden=!on;s.setAttribute('aria-hidden',String(!on));});idx=n;renderProgress();window.scrollTo({top:0,left:0,behavior:reduced?'auto':'smooth'});enter(n);}
+function enter(n){
+  if(n===2) storySequence();
+  if(n===5) document.getElementById('palmHint')?.classList.remove('hideish');
+  if(n===12 && !revealStarted) runReveal();
+}
+function storySequence(){const lines=[...document.querySelectorAll('#story3 p')];lines.forEach(x=>x.classList.remove('show'));let i=0;const go=()=>{if(i>=lines.length)return;lines[i].classList.add('show');i++;stageTimer=setTimeout(go,reduced?50:1050)};go();}
+function buildStars(){document.querySelectorAll('[data-stars]').forEach(host=>{const count=window.innerWidth<=720?Math.round(+host.dataset.stars*.6):window.innerWidth<=1024?Math.round(+host.dataset.stars*.8):+host.dataset.stars;host.innerHTML='';const frag=document.createDocumentFragment();for(let i=0;i<count;i++){const s=document.createElement('span');s.className='star';s.style.left=(Math.random()*100)+'%';s.style.top=(Math.random()*100)+'%';s.style.width=s.style.height=(Math.random()<.85?2:4)+'px';s.style.animationDelay=(Math.random()*2.8)+'s';s.style.animationDuration=(1.9+Math.random()*2.5)+'s';frag.appendChild(s)}host.appendChild(frag)})}
+function tone(freq=520,dur=.11,vol=.045,type='sine'){if(!audioOn||!audioCtx||reduced)return;try{const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type=type;o.frequency.value=freq;g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(vol,audioCtx.currentTime+.015);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+dur);o.connect(g).connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+dur+.02)}catch(e){}}
+function chime(){tone(523,.12,.045);setTimeout(()=>tone(659,.14,.038),70);setTimeout(()=>tone(784,.18,.032),150)}
+async function toggleSound(){if(!audioOn){audioOn=true;soundBtn.classList.add('active');soundBtn.textContent='♫';soundBtn.setAttribute('aria-label','Turn sound off');soundBtn.setAttribute('aria-pressed','true');try{audioCtx??=new(window.AudioContext||window.webkitAudioContext)();if(audioCtx.state==='suspended')await audioCtx.resume()}catch(e){}chime()}else{audioOn=false;soundBtn.classList.remove('active');soundBtn.textContent='♪';soundBtn.setAttribute('aria-label','Turn sound on');soundBtn.setAttribute('aria-pressed','false')}}
+function addConfetti(){const host=document.getElementById('revealConfetti');host.innerHTML='';const count=window.innerWidth<=720?65:window.innerWidth<=1024?95:135;for(let i=0;i<count;i++){const p=document.createElement('i');p.className='piece';p.style.left=Math.random()*100+'%';p.style.setProperty('--x',(Math.random()-.5)*320+'px');p.style.setProperty('--r',Math.round((Math.random()-.5)*1000)+'deg');p.style.setProperty('--dur',(3+Math.random()*3.5)+'s');p.style.animationDelay=(Math.random()*1.2)+'s';p.style.background=['#ff7fa8','#ffd56a','#6fdad5','#fff','#9578df','#ffb48b'][i%6];host.appendChild(p)}}
+function runReveal(){revealStarted=true;showStage(12);const top=document.getElementById('revealTop'),mid=document.getElementById('revealMid'),to=document.getElementById('revealTo'),dest=document.getElementById('destination'),surprise=document.getElementById('surprise'),btn=document.getElementById('celebrateBtn');top.classList.remove('show');mid.classList.remove('show');to.classList.remove('show');dest.classList.remove('show');surprise.classList.remove('show');btn.classList.remove('show');document.getElementById('reveal').classList.add('reveal-on');addConfetti();
+  setTimeout(()=>{top.classList.add('show');tone(392,.12,.04)},reduced?0:550);
+  setTimeout(()=>{mid.classList.add('show');tone(494,.12,.045)},reduced?80:1700);
+  setTimeout(()=>{to.classList.add('show');tone(587,.12,.05)},reduced?160:2900);
+  setTimeout(()=>{dest.classList.add('show');chime()},reduced?240:4100);
+  setTimeout(()=>{surprise.classList.add('show');addConfetti();tone(784,.18,.06)},reduced?320:5550);
+  setTimeout(()=>btn.classList.add('show'),reduced?400:6800);
+}
+function openPost(){stages.forEach((s,i)=>{s.hidden=i!==12});post.hidden=false;details.hidden=true;progress.hidden=true;window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});}
+function openDetails(){post.hidden=true;details.hidden=false;window.scrollTo({top:0,behavior:reduced?'auto':'smooth'});}
+// generic next buttons
+for(const b of document.querySelectorAll('[data-next]'))b.addEventListener('click',()=>{tone(440,.09,.035);showStage(Math.min(idx+1,11));});
+skipBtn.addEventListener('click',()=>{ if(idx<12){openPost()}else if(details.hidden){openDetails()} });
+soundBtn.addEventListener('click',toggleSound);
+document.getElementById('finalRevealBtn').addEventListener('click',()=>{tone(660,.12,.05);runReveal()});
+document.getElementById('celebrateBtn').addEventListener('click',()=>{openPost();chime()});
+document.getElementById('detailsBtn').addEventListener('click',openDetails);
+document.getElementById('replayBtn').addEventListener('click',()=>{post.hidden=true;details.hidden=true;revealStarted=false;document.getElementById('reveal').classList.remove('reveal-on');showStage(0);});
+// stage 4 reactions
+const reactions=['Cute. But nope.','Not that.','Definitely not.','Why did you click that? 😂','Okay, we’re getting somewhere…','Hmm…','You weren’t supposed to notice that yet.','…just kidding.'];
+let rIndex=0;document.querySelectorAll('#clickZone .float').forEach(el=>el.addEventListener('click',()=>{const r=document.getElementById('reaction');r.innerHTML='<span>'+reactions[rIndex%reactions.length]+'</span>';rIndex++;tone(730,.08,.038,'triangle');if(rIndex===7)r.innerHTML='<span>You’re getting suspicious. 😂</span>';}));
+// guesses
+const responses={party:'Could be… But we’re not telling you.',ridiculous:'Absolutely possible.',present:'Technically…',sun:'Hmmmmm. 👀',idea:'OH NO. She’s getting suspicious.'};let guessed=false;document.querySelectorAll('.guess').forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.guess;document.getElementById('guessResponse').textContent=responses[key];document.getElementById('guessNext').disabled=false;guessed=true;tone(560,.1,.04)}));
+// Expectation cards: touch-friendly sparkle/tilt without requiring hover
+for(const card of document.querySelectorAll('.expect'))card.addEventListener('click',()=>{card.classList.remove('tap');void card.offsetWidth;card.classList.add('tap');tone(690,.08,.03,'triangle')});
+// countdown
+const target=new Date('2027-01-28T13:50:00+08:00').getTime();function clock(){let d=Math.max(0,target-Date.now());const days=Math.floor(d/86400000);d%=86400000;const hours=Math.floor(d/3600000);d%=3600000;const minutes=Math.floor(d/60000);d%=60000;const seconds=Math.floor(d/1000);document.getElementById('days').textContent=String(days).padStart(2,'0');document.getElementById('hours').textContent=String(hours).padStart(2,'0');document.getElementById('minutes').textContent=String(minutes).padStart(2,'0');document.getElementById('seconds').textContent=String(seconds).padStart(2,'0')}clock();setInterval(clock,1000);
+// desktop-only mouse parallax, light and disposable
+if(!reduced && window.matchMedia('(pointer:fine)').matches){window.addEventListener('pointermove',e=>{const x=e.clientX/window.innerWidth-.5,y=e.clientY/window.innerHeight-.5;document.querySelectorAll('.moon,.cloud,.floaties').forEach((el,i)=>{const k=(i%3+1)*2;el.style.translate=(x*k)+'px '+(y*k)+'px'});},{passive:true})}
+buildStars();renderProgress();window.addEventListener('resize',()=>buildStars(),{passive:true});
+})();
+</script>
+</body>
+</html>
