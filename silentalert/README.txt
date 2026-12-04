@@ -1,0 +1,1 @@
+SilentAlert prototype files are being prepared for a dedicated repository. Please do not use this placeholder as the live application.
